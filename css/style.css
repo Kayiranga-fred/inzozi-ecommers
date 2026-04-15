@@ -151,6 +151,23 @@ body:not(.page-home-active) nav.top-nav {
   display: none;
 }
 
+/* Always show mobile hamburger at small widths and hide the desktop nav there */
+@media (max-width: 768px) {
+  .hamburger-toggle {
+    display: flex;
+    width: 52px;
+    height: 52px;
+    font-size: 1.4rem;
+    background: rgba(255,255,255,0.12);
+  }
+  nav.top-nav {
+    display: none;
+  }
+  .nav-actions {
+    gap: 10px;
+  }
+}
+
 .sidebar-backdrop {
   position: fixed;
   inset: 0;

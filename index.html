@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INZOZI STUDIO — Photography, Videography & IT</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="fontawesome-free-7.1.0-web/css/all.min.css">
+  <script src="js/app.js"></script>
+</head>
+<body class="page-home-active">
+
+<header>
+  <div class="logo-container">
+    <img src="inzozi image.png" alt="INZOZI STUDIO" class="logo-img">
+    <span class="logo-text">INZOZI</span>
+  </div>
+  <nav class="top-nav">
+    <a href="#" data-page="home" onclick="navigateTo('home');return false" class="active">Home</a>
+    <a href="#" data-page="shop" onclick="navigateTo('shop');return false">Shop</a>
+    <a href="#" data-page="services" onclick="navigateTo('services');return false">Services</a>
+    <a href="#" data-page="about" onclick="navigateTo('about');return false">About</a>
+    <a href="#" data-page="report" onclick="navigateTo('report');return false">Report</a>
+    <a href="#" data-page="contact" onclick="navigateTo('contact');return false">Contact</a>
+  </nav>
+
+  <div id="hamburgerBackdrop" class="sidebar-backdrop" onclick="closeMenu()"></div>
+  <aside id="hamburgerMenu" class="sidebar-menu" aria-label="Sidebar navigation">
+    <div class="sidebar-header">
+      <div>
+        <span class="sidebar-title">Menu</span>
+        <p class="sidebar-subtitle">INZOZI STUDIO</p>
+      </div>
+      <button class="menu-close" onclick="closeMenu()" aria-label="Close menu">×</button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" data-page="home" onclick="navigateTo('home');return false">Home</a>
+      <a href="#" data-page="shop" onclick="navigateTo('shop');return false">Shop</a>
+      <a href="#" data-page="services" onclick="navigateTo('services');return false">Services</a>
+      <a href="#" data-page="about" onclick="navigateTo('about');return false">About</a>
+      <a href="#" data-page="report" onclick="navigateTo('report');return false">Report</a>
+      <a href="#" data-page="contact" onclick="navigateTo('contact');return false">Contact</a>
+    </nav>
+  </aside>
+
+  <div class="nav-actions">
+    <a href="#" class="btn-icon" onclick="showCart();return false" title="Cart">
+      <i class="fas fa-cart-shopping"></i>
+      <span class="cart-badge">0</span>
+    </a>
+    <button id="hamburgerToggle" class="hamburger-toggle" aria-label="Open navigation menu" onclick="toggleMenu()">
+      <span class="hamburger-symbol">☰</span>
+      <span class="close-symbol">×</span>
+    </button>
+    <button class="btn-login" id="btn-login" onclick="showAuth()">Login</button>
+  </div>
+</header>
+
+
+     
+
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero" style="padding-top:100px">
+    <div class="hero-bg">
+  <video autoplay muted loop playsinline class="bg-video">
+    <source src="inzozi.mp4" type="video/mp4">
+  </video>
+</div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><span></span> Nyabihu's 1 Studio Tech Store</div>
+      <h1>Your Vision,<em>Our Gear.</em></h1>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="navigateTo('shop')">Browse Products →</button>
+        <button class="btn-secondary" onclick="navigateTo('services')">Our Services</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">500<span>+</span></div><div class="stat-label">Products</div></div>
+        <div class="stat-item"><div class="stat-num">2K<span>+</span></div><div class="stat-label">Customers</div></div>
+        <div class="stat-item"><div class="stat-num">5<span>★</span></div><div class="stat-label">Rating</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="product-float-card">
+<div class="pfc-icon yellow"><i class="fas fa-camera"></i></div>
+
+        <div class="pfc-info"><div class="pfc-name">Sony A7 IV</div><div class="pfc-cat">Mirrorless Camera</div></div>
+        <div class="pfc-price">RWF 1.89M</div>
+      </div>
+      <div class="product-float-card">
+<div class="pfc-icon orange"><i class="fas fa-drone"></i></div>
+
+        <div class="pfc-info"><div class="pfc-name">DJI Mini 4 Pro</div><div class="pfc-cat">Drone</div></div>
+        <div class="pfc-price">RWF 1.1M</div>
+      </div>
+      <div class="product-float-card">
+<div class="pfc-icon blue"><i class="fas fa-laptop"></i></div>
+
+        <div class="pfc-info"><div class="pfc-name">MacBook Pro M3</div><div class="pfc-cat">Laptop</div></div>
+        <div class="pfc-price">RWF 4.2M</div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- Categories -->
+   <div class="home-background">
+  <section class="categories">
+    <div class="section-label">Browse By Category</div>
+    <h2 class="section-title">Everything You Need</h2>
+    <div class="cats-grid">
+      <a class="cat-card" href="#" onclick="state.filterCategory='camera';navigateTo('shop');return false">
+        <span class="cat-icon">
+  <img src="camera 1.jpg" alt="Camera">
+</span>
+<div class="cat-name">Cameras</div>
+<div class="cat-count">35 products</div>
+      </a>
+      <a class="cat-card" href="#" onclick="state.filterCategory='video';navigateTo('shop');return false">
+<span class="cat-icon"><i class="fas fa-video"></i></span>
+
+        <div class="cat-name">Videography</div>
+        <div class="cat-count">28 products</div>
+      </a>
+      <a class="cat-card" href="#" onclick="state.filterCategory='drone';navigateTo('shop');return false">
+<span class="cat-icon"><i class="fas fa-drone"></i></span>
+
+        <div class="cat-name">Drones</div>
+        <div class="cat-count">12 products</div>
+      </a>
+      <a class="cat-card" href="#" onclick="state.filterCategory='lighting';navigateTo('shop');return false">
+<span class="cat-icon"><i class="fas fa-lightbulb"></i></span>
+
+        <div class="cat-name">Lighting</div>
+        <div class="cat-count">22 products</div>
+      </a>
+      <a class="cat-card" href="#" onclick="state.filterCategory='laptop';navigateTo('shop');return false">
+<span class="cat-icon"><i class="fas fa-laptop"></i></span>
+
+        <div class="cat-name">IT Tools</div>
+        <div class="cat-count">48 products</div>
+      </a>
+      <a class="cat-card" href="#" onclick="state.filterCategory='lens';navigateTo('shop');return false">
+<span class="cat-icon"><i class="fas fa-magnifying-glass"></i></span>
+
+        <div class="cat-name">Lenses</div>
+        <div class="cat-count">40 products</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="products-section">
+    <div class="products-header">
+      <div>
+        <div class="section-label">Hot Right Now</div>
+        <h2 class="section-title">Featured Products</h2>
+      </div>
+      <button class="btn-secondary" onclick="navigateTo('shop')">View All →</button>
+    </div>
+    <div class="products-grid" id="home-products"></div>
+  </section>
+
+  <!-- Services Highlight -->
+  <section class="services-highlight">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Professional Services</h2>
+    <div class="services-grid">
+      <div class="service-card" onclick="navigateTo('services')">
+<div class="service-icon"><i class="fas fa-camera-retro"></i></div>
+
+        <div class="service-name">Photography</div>
+        <p class="service-desc">Studio & outdoor sessions. Portraits, weddings, events, product shots.</p>
+      </div>
+      <div class="service-card" onclick="navigateTo('services')">
+<div class="service-icon"><i class="fas fa-video"></i></div>
+
+        <div class="service-name">Videography</div>
+        <p class="service-desc">Corporate films, music videos, documentaries, live events in 4K.</p>
+      </div>
+      <div class="service-card" onclick="navigateTo('services')">
+<div class="service-icon"><i class="fas fa-laptop"></i></div>
+
+        <div class="service-name">IT Support</div>
+        <p class="service-desc">Setup, repair, networking, and technical support for all devices.</p>
+      </div>
+      <div class="service-card" onclick="navigateTo('irembo')">
+<div class="service-icon"><i class="fas fa-building-columns"></i></div>
+
+        <div class="service-name">Irembo Services</div>
+        <p class="service-desc">We help you access Rwanda's government online services easily.</p>
+      </div>
+    </div>
+  </section>
+   </div>
+
+  <!-- About Our Platform -->
+  <section class="about-platform" style="padding:80px 40px;background:linear-gradient(135deg,var(--bg2,#f3f4f6) 0%,var(--bg3,#e5e7eb) 100%);margin:60px 0">
+    <div style="max-width:900px;margin:0 auto">
+      <div class="section-label">About INZOZI STUDIO</div>
+      <h2 class="section-title">Our Digital Platform</h2>
+      <div style="background:white;padding:40px;border-radius:12px;box-shadow:0 4px 6px rgba(0,0,0,0.07)">
+        <p style="font-size:1rem;line-height:1.8;color:var(--text1,#1f2937);margin-bottom:16px">
+          INZOZI STUDIO website is a modern digital platform developed to provide photography, videography, IT services, and equipment sales in one integrated system. The platform is designed to connect clients with professional creative and technical services in an easy and efficient way.
+        </p>
+        <p style="font-size:1rem;line-height:1.8;color:var(--text1,#1f2937);margin-bottom:16px">
+          Through this website, users can explore available products such as cameras, lenses, drones, and IT tools, as well as book services including photography sessions, videography coverage, and technical support. In addition, the system includes assistance for accessing Irembo government services, helping users complete official applications online with guidance from the studio team.
+        </p>
+        <p style="font-size:1rem;line-height:1.8;color:var(--text1,#1f2937)">
+          The website aims to improve accessibility, reduce travel distance for clients, and promote digital transformation within the community by offering fast, reliable, and professional services in one centralized platform.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Irembo CTA -->
+  <section class="irembo-section">
+    <div class="irembo-card">
+      <div class="irembo-content">
+        <h2>Rwanda Gov Services at<br>Your Fingertips</h2>
+        <p>We help you access Irembo — Rwanda's official e-government platform. From birth certificates to business registration, we guide you through the process.</p>
+        <div class="irembo-services">
+<span class="irembo-tag"><i class="fas fa-id-card"></i> National ID</span>
+
+<span class="irembo-tag"><i class="fas fa-passport"></i> Passport</span>
+
+<span class="irembo-tag"><i class="fas fa-building"></i> Business Reg</span>
+
+<span class="irembo-tag"><i class="fas fa-car"></i> Driving License</span>
+
+<span class="irembo-tag"><i class="fas fa-clipboard"></i> Birth Certificate</span>
+
+        </div>
+        <button class="btn-primary" onclick="navigateTo('irembo')">Access Irembo Services →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2 class="logo">INZOZI<span style="color:var(--accent)">.</span></h2>
+        <p>Kigali's premier destination for professional photography, videography, and IT equipment. Quality gear, expert service.</p>
+        <div class="footer-socials">
+<a href="#" class="social-btn"><i class="fab fa-facebook"></i></a>
+
+<a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+
+<a href="#" class="social-btn"><i class="fas fa-play"></i></a>
+
+<a href="#" class="social-btn"><i class="fab fa-x-twitter"></i></a>
+
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#" onclick="navigateTo('shop');return false">All Products</a></li>
+          <li><a href="#" onclick="state.filterCategory='camera';navigateTo('shop');return false">Cameras</a></li>
+          <li><a href="#" onclick="state.filterCategory='video';navigateTo('shop');return false">Videography</a></li>
+          <li><a href="#" onclick="state.filterCategory='laptop';navigateTo('shop');return false">IT Tools</a></li>
+          <li><a href="#" onclick="state.filterCategory='drone';navigateTo('shop');return false">Drones</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#" onclick="navigateTo('services');return false">Photography</a></li>
+          <li><a href="#" onclick="navigateTo('services');return false">Videography</a></li>
+          <li><a href="#" onclick="navigateTo('services');return false">Equipment Rental</a></li>
+          <li><a href="#" onclick="navigateTo('irembo');return false">Irembo Services</a></li>
+          <li><a href="#" onclick="navigateTo('services');return false">IT Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+<a href="#"><i class="fas fa-location-dot"></i> NY 234 St, Nyabihu</a>
+
+<a href="tel:+250788000000"><i class="fas fa-phone"></i> +250 788 000 000</a>
+
+<a href="mailto:info@inzozi.rw"><i class="fas fa-envelope"></i> info@inzozi.rw</a>
+
+<li><a href="#"><i class="fas fa-clock"></i> Mon–Sat: 8am – 6pm</a></li>
+
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 INZOZI STUDIO. All rights reserved.</p>
+<p>Made with <i class="fas fa-heart"></i> in Kigali, <i class="fas fa-flag"></i></p>
+
+    </div>
+  </footer>
+
+</div>
+
+<!-- 
+     PAGE: SHOP
+ -->
+<div class="page" id="page-shop">
+  <div class="shop-hero">
+    <p class="breadcrumb">Home <span>/ Shop</span></p>
+    <h1>Our Products</h1>
+    <p style="color:var(--text2);margin-top:8px;font-size:0.9rem">Cameras · Lenses · Drones · Lighting · Laptops · Accessories</p>
+  </div>
+  <div class="shop-layout">
+    <!-- Sidebar Filters -->
+    <aside class="shop-sidebar">
+      <div class="filter-panel">
+        <div class="filter-header">
+          <h3>Filters</h3>
+          <span class="filter-reset" onclick="state.filterCategory='all';state.filterPrice=5000000;renderShop()">Reset</span>
+        </div>
+        <div class="filter-group">
+          <div class="filter-group-title">Category</div>
+          <div class="filter-options">
+            <div class="filter-option checked" onclick="toggleFilter(this,'all')"><div class="filter-checkbox">✓</div>All Products</div>
+            <div class="filter-option" onclick="toggleFilter(this,'camera')"><div class="filter-checkbox"></div>Cameras</div>
+            <div class="filter-option" onclick="toggleFilter(this,'lens')"><div class="filter-checkbox"></div>Lenses</div>
+            <div class="filter-option" onclick="toggleFilter(this,'video')"><div class="filter-checkbox"></div>Videography</div>
+            <div class="filter-option" onclick="toggleFilter(this,'drone')"><div class="filter-checkbox"></div>Drones</div>
+            <div class="filter-option" onclick="toggleFilter(this,'lighting')"><div class="filter-checkbox"></div>Lighting</div>
+            <div class="filter-option" onclick="toggleFilter(this,'laptop')"><div class="filter-checkbox"></div>Laptops</div>
+            <div class="filter-option" onclick="toggleFilter(this,'storage')"><div class="filter-checkbox"></div>Storage</div>
+            <div class="filter-option" onclick="toggleFilter(this,'accessories')"><div class="filter-checkbox"></div>Accessories</div>
+          </div>
+        </div>
+        <div class="filter-group">
+          <div class="filter-group-title">Max Price</div>
+          <div class="price-range">
+            <input type="range" min="50000" max="5000000" value="5000000" step="50000" oninput="updatePriceFilter(this.value)">
+            <div class="range-labels"><span>RWF 50K</span><span id="price-max-label">RWF 5,000,000</span></div>
+          </div>
+        </div>
+        <div class="filter-group">
+          <div class="filter-group-title">Brand</div>
+          <div class="filter-options">
+            <div class="filter-option" onclick="this.classList.toggle('checked');this.querySelector('.filter-checkbox').textContent=this.classList.contains('checked')?'✓':''"><div class="filter-checkbox"></div>Sony</div>
+            <div class="filter-option" onclick="this.classList.toggle('checked');this.querySelector('.filter-checkbox').textContent=this.classList.contains('checked')?'✓':''"><div class="filter-checkbox"></div>Canon</div>
+            <div class="filter-option" onclick="this.classList.toggle('checked');this.querySelector('.filter-checkbox').textContent=this.classList.contains('checked')?'✓':''"><div class="filter-checkbox"></div>DJI</div>
+            <div class="filter-option" onclick="this.classList.toggle('checked');this.querySelector('.filter-checkbox').textContent=this.classList.contains('checked')?'✓':''"><div class="filter-checkbox"></div>Apple</div>
+            <div class="filter-option" onclick="this.classList.toggle('checked');this.querySelector('.filter-checkbox').textContent=this.classList.contains('checked')?'✓':''"><div class="filter-checkbox"></div>Nikon</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <!-- Products -->
+    <main class="shop-main">
+      <div class="shop-toolbar">
+        <p>Showing <span id="shop-count">12</span> products</p>
+        <select class="sort-select" onchange="updateSort(this.value)">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+      <div class="products-grid" id="shop-products-grid"></div>
+    </main>
+  </div>
+</div>
+
+<!-- 
+     PAGE: PRODUCT DETAIL (dynamic)
+ -->
+<div class="page" id="page-product">
+  <!-- Rendered dynamically by openProductDetail() -->
+</div>
+
+<!-- 
+      SERVICES
+ -->
+<div class="page" id="page-services">
+  <div class="shop-hero">
+    <p class="breadcrumb">Home <span>/ Services</span></p>
+    <h1>Our Services</h1>
+    <p style="color:var(--text2);margin-top:8px;font-size:0.9rem">Photography · Videography · Rental · IT Support · Marketing</p>
+  </div>
+  <div class="services-page">
+    <div class="section-label">Professional Services</div>
+    <h2 class="section-title">What We Offer</h2>
+    <p style="color:var(--text2);max-width:600px;margin-bottom:8px">From professional photo shoots to IT infrastructure — we're your one-stop creative and tech partner in Kigali.</p>
+    <div class="services-page-grid" id="services-grid"></div>
+  </div>
+</div>
+
+<!-- 
+      ABOUT
+ -->
+<div class="page" id="page-about">
+  <div class="shop-hero">
+    <p class="breadcrumb">Home <span>/ About</span></p>
+    <h1>About INZOZI STUDIO</h1>
+    <p style="color:var(--text2);margin-top:8px;font-size:0.9rem">Who we are & what we do</p>
+  </div>
+  <div class="about-page">
+    <div class="about-panel">
+      <h3>Who We Are</h3>
+      <p>INZOZI STUDIO is a professional photography, videography, and IT service company based in Rwanda. We are dedicated to delivering high-quality creative and technical solutions to individuals, businesses, and organizations.</p>
+      <h3>Our Mission</h3>
+      <p>Our mission is to provide accessible, affordable, and professional digital services that empower our community and support creativity, innovation, and technology growth.</p>
+      <h3>What We Do</h3>
+      <ul class="about-list">
+        <li>Professional Photography (weddings, events, portraits)</li>
+        <li>Videography & video production</li>
+        <li>Camera and equipment sales</li>
+        <li>IT support & networking solutions</li>
+        <li>Irembo services assistance</li>
+      </ul>
+      <h3>Why Choose Us</h3>
+      <p>INZOZI STUDIO brings services closer to the community, saving time and cost for clients. We combine creativity and technology to deliver reliable, high-quality results that meet modern standards.</p>
+      <h3>Our Vision</h3>
+      <p>To become a leading digital studio in Rwanda, known for innovation, quality service, and positive impact in the community.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 
+      IREMBO SERVICES
+ -->
+<div class="page" id="page-irembo">
+  <div class="shop-hero" style="background:linear-gradient(135deg,#0f2027,#203a43,#2c5364)">
+    <p class="breadcrumb">Home <span>/ Irembo Services</span></p>
+<h1><i class="fas fa-flag"></i> Irembo.gov.rw Services</h1>
+
+    <p style="color:var(--text2);margin-top:8px;font-size:0.9rem">Rwanda's Official E-Government Portal — Accessible at INZOZI STUDIO</p>
+  </div>
+  <div class="irembo-page">
+    <div class="section-label">E-Government</div>
+    <h2 class="section-title">Government Services Online</h2>
+    <p style="color:var(--text2);max-width:640px;margin-bottom:8px;line-height:1.7">
+      Access all Rwandan government services through Irembo. Our team at INZOZI STUDIO can guide and assist you with applications, forms, and submissions for any of the services below.
+    </p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin:24px 0;align-items:center">
+      <div style="display:flex;align-items:center;gap:8px;padding:10px 20px;background:rgba(99,179,237,0.08);border:1px solid rgba(99,179,237,0.2);border-radius:10px;font-size:0.85rem">
+<span><i class="fas fa-person-circle-question"></i></span> We help you apply — walk in or call us
+
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;padding:10px 20px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);border-radius:10px;font-size:0.85rem;color:#22c55e">
+<span><i class="fas fa-check"></i></span> Service fee: RWF 2,000 per application
+
+      </div>
+    </div>
+    <div class="irembo-grid" id="irembo-grid"></div>
+    <div style="margin-top:50px;padding:40px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px">
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;margin-bottom:8px">Need help with an application?</h3>
+        <p style="color:var(--text2);font-size:0.9rem">Our team assists you in person. Bring your documents — we handle the rest.</p>
+      </div>
+      <button class="btn-primary" onclick="navigateTo('contact')">Book an Appointment →</button>
+    </div>
+  </div>
+</div>
+<div class="page" id="page-report">
+  <div class="shop-hero">
+    <p class="breadcrumb">Home <span>/ Report</span></p>
+    <h1>Simple Report</h1>
+    <p>Professional cameras, videographyas and equipment, IT tools, and digital services — all under one roof in Nyabihu,Rubavu and Musanze. Capture every moment with the best technology.</p>
+  </div>
+  <div class="report-page">
+    <div class="section-label">Monthly Overview</div>
+    <h2 class="section-title">Report Summary</h2>
+    <div class="report-grid">
+      <div class="report-card">
+        <div class="report-card-top">
+          <div class="report-icon"><i class="fas fa-chart-line"></i></div>
+          <div class="report-value">1.2K</div>
+        </div>
+        <h3>Sales Activity</h3>
+        <p>Track product bookings, camera rentals, and service orders for the current period.</p>
+      </div>
+      <div class="report-card">
+        <div class="report-card-top">
+          <div class="report-icon"><i class="fas fa-users"></i></div>
+          <div class="report-value">2.3K</div>
+        </div>
+        <h3>Customer Reach</h3>
+        <p>Review customer growth, inquiries, and service bookings across all locations.</p>
+      </div>
+      <div class="report-card">
+        <div class="report-card-top">
+          <div class="report-icon"><i class="fas fa-star"></i></div>
+          <div class="report-value">94%</div>
+        </div>
+        <h3>Service Summary</h3>
+        <p>Simple insights for photography, videography, IT support, and Irembo service performance.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- 
+      CONTACT
+ -->
+<div class="page" id="page-contact">
+  <div class="shop-hero">
+    <p class="breadcrumb">Home <span>/ Contact</span></p>
+    <h1>Get In Touch</h1>
+    <p style="color:var(--text2);margin-top:8px;font-size:0.9rem">We're here to help — Kigali, Rwanda, Nyabihu, Wester</p>
+  </div>
+  <div class="contact-page">
+    <div class="section-label">Contact Us</div>
+    <h2 class="section-title">Let's Talk</h2>
+    <div class="contact-grid">
+      <div class="contact-info-card">
+        <div class="contact-item">
+<div class="ci-icon"><i class="fas fa-location-dot"></i></div>
+
+          <div><div class="ci-label">Location</div><div class="ci-val">NY 234 St, Nyabihu, <br>Near HC.K Headquarters</div></div>
+        </div>
+        <div class="contact-item">
+<div class="ci-icon"><i class="fas fa-phone"></i></div>
+
+          <div><div class="ci-label">Phone</div><div class="ci-val">+250 7950 71 629<br>+250 722 403 203</div></div>
+        </div>
+        <div class="contact-item">
+<div class="ci-icon"><i class="fas fa-envelope"></i></div>
+
+          <div><div class="ci-label">Email</div><div class="ci-val">info@inzozi.rw<br>sales@inzozi.rw</div></div>
+        </div>
+        <div class="contact-item">
+<div class="ci-icon"><i class="fas fa-clock"></i></div>
+
+          <div><div class="ci-label">Working Hours</div><div class="ci-val">Mon – Fri: 8:00am – 6:00pm<br>Saturday: 9:00am – 4:00pm</div></div>
+        </div>
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px;height:200px;display:flex;align-items:center;justify-content:center;font-size:3rem">
+<i class="fas fa-map-location-dot"></i> <span style="font-size:0.9rem;color:var(--text3);margin-left:12px">Map: Kigali, Rwanda</span>
+
+        </div>
+      </div>
+      <div class="contact-form-card">
+        <h3 style="font-family:var(--font-display);font-size:1.4rem;font-weight:800;margin-bottom:6px">Send a Message</h3>
+        <p style="color:var(--text2);font-size:0.85rem;margin-bottom:28px">We respond within 24 hours on business days</p>
+        <form onsubmit="submitContact(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="Fred" required>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Kayiranga" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="fred@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+250 78X XXX XXX">
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <select>
+              <option>Product Inquiry</option>
+              <option>Photography Booking</option>
+              <option>Videography Booking</option>
+              <option>Equipment Rental</option>
+              <option>IT Support</option>
+              <option>Irembo Assistance</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell us how we can help you..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- 
+     DASHBOARD
+ -->
+<div class="dashboard-layout" id="dashboard-layout">
+  <!-- Dash Sidebar -->
+  <aside class="dash-sidebar">
+    <div class="dash-logo">INZOZI<span>.</span></div>
+    <div class="dash-nav-section">
+      <div class="dns-label">Main</div>
+<span class="dni-icon"><i class="fas fa-chart-line"></i></span> Overview
+
+<span class="dni-icon"><i class="fas fa-box"></i></span> Orders <span class="dni-badge">6</span>
+
+<span class="dni-icon"><i class="fas fa-tag"></i></span> Products
+
+<span class="dni-icon"><i class="fas fa-archive"></i></span> Inventory
+
+    </div>
+    <div class="dash-nav-section">
+      <div class="dns-label">Business</div>
+<span class="dni-icon"><i class="fas fa-video"></i></span> Services
+
+<span class="dni-icon"><i class="fas fa-building-columns"></i></span> Irembo
+
+<span class="dni-icon"><i class="fas fa-users"></i></span> Customers
+
+<span class="dni-icon"><i class="fas fa-chart-bar"></i></span> Analytics
+
+    </div>
+    <div class="dash-nav-section">
+      <div class="dns-label">Settings</div>
+<span class="dni-icon"><i class="fas fa-gear"></i></span> Settings
+
+<span class="dni-icon"><i class="fas fa-door-open"></i></span> Exit to Store
+
+    </div>
+  </aside>
+
+  <!-- Dash Main -->
+  <main class="dash-main">
+    <div class="dash-topbar">
+      <div>
+        <h1 id="dash-page-title">Overview</h1>
+        <p style="color:var(--text2);font-size:0.85rem;margin-top:4px">Monday, 14 April 2025 · INZOZI STUDIO</p>
+      </div>
+      <div class="dash-user">
+        <div style="position:relative">
+<div class="btn-icon" style="cursor:pointer"><i class="fas fa-bell"></i></div>
+
+          <div class="notif-dot" style="position:absolute;top:6px;right:6px"></div>
+        </div>
+        <div class="dash-avatar">AD</div>
+        <div><div class="dash-user-name">Admin</div><div class="dash-user-role">Store Manager</div></div>
+      </div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpi-grid" id="kpi-grid"></div>
+
+    <!-- Charts Row -->
+    <div class="dash-grid-2" id="dash-content-row1">
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <span class="dash-card-title">Revenue (2025)</span>
+          <span class="dash-card-action">RWF 47.2M total</span>
+        </div>
+        <div class="chart-bars" id="revenue-chart"></div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <span class="dash-card-title">Quick Actions</span>
+        </div>
+        <div class="quick-actions">
+<span><i class="fas fa-plus"></i></span> Add Product
+
+onclick="showToast('Opening order','<i class="fas fa-box"></i>')"
+
+onclick="showToast('Generating report','<i class="fas fa-chart-line"></i>')"
+
+<span><i class="fas fa-cart-shopping"></i></span> View Store
+
+onclick="showToast('Opening booking','<i class="fas fa-camera-retro"></i>')"
+
+onclick="showToast('Opening support','<i class="fas fa-comment"></i>')"
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Orders + Inventory -->
+    <div class="dash-grid-2">
+      <div class="dash-card" style="overflow:auto">
+        <div class="dash-card-header">
+          <span class="dash-card-title">Recent Orders</span>
+          <span class="dash-card-action">View all</span>
+        </div>
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>Order</th><th>Customer</th><th>Product</th><th>Amount</th><th>Status</th><th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="orders-tbody"></tbody>
+        </table>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <span class="dash-card-title">Stock Levels</span>
+          <span class="dash-card-action" style="color:#ef4444">3 low</span>
+        </div>
+        <div class="inventory-list" id="inventory-list"></div>
+      </div>
+    </div>
+
+    <!-- Products + Summary -->
+    <div class="dash-grid-2">
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <span class="dash-card-title">Top Products</span>
+          <span class="dash-card-action" onclick="closeDashboard();navigateTo('shop')">Manage →</span>
+        </div>
+        <div id="dash-products-list"></div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <span class="dash-card-title">Business Summary</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg3);border-radius:10px">
+            <span style="font-size:0.85rem;color:var(--text2)">🏷️ Total Products</span>
+            <span style="font-family:var(--font-display);font-weight:700">${products ? products.length : 12}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg3);border-radius:10px">
+            <span style="font-size:0.85rem;color:var(--text2)">🎬 Active Services</span>
+            <span style="font-family:var(--font-display);font-weight:700">6</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg3);border-radius:10px">
+            <span style="font-size:0.85rem;color:var(--text2)">👥 Total Customers</span>
+            <span style="font-family:var(--font-display);font-weight:700">2,148</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(232,255,0,0.05);border:1px solid rgba(232,255,0,0.15);border-radius:10px">
+            <span style="font-size:0.85rem;color:var(--accent)">💰 Monthly Revenue</span>
+            <span style="font-family:var(--font-display);font-weight:700;color:var(--accent)">RWF 4.72M</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg3);border-radius:10px">
+            <span style="font-size:0.85rem;color:var(--text2)">🏛️ Irembo Cases</span>
+            <span style="font-family:var(--font-display);font-weight:700">34 this month</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- 
+     AUTH MODAL
+ -->
+<div class="modal-overlay" id="auth-modal" onclick="if(event.target===this)hideAuth()">
+  <div class="auth-modal" style="position:relative">
+<div class="close-modal" onclick="hideAuth()"><i class="fas fa-times"></i></div>
+
+    <div class="auth-tabs">
+      <div class="auth-tab active" data-tab="login" onclick="switchAuthTab('login')">Login</div>
+      <div class="auth-tab" data-tab="register" onclick="switchAuthTab('register')">Register</div>
+    </div>
+    <div class="auth-body">
+      <!-- Login -->
+      <div class="auth-form active" id="form-login">
+        <h3>Welcome back</h3>
+        <p>Login to your INZOZI account</p>
+        <form onsubmit="handleLogin(event)">
+          <input class="input-field" type="email" placeholder="Email address" required>
+          <input class="input-field" type="password" placeholder="Password" required>
+          <div style="text-align:right;margin-bottom:20px">
+            <a href="#" style="font-size:0.8rem;color:var(--accent);text-decoration:none">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center">Login to Account →</button>
+        </form>
+      </div>
+      <!-- Register -->
+      <div class="auth-form" id="form-register">
+        <h3>Create account</h3>
+        <p>Join INZOZI STUDIO today</p>
+        <form onsubmit="handleRegister(event)">
+          <input class="input-field" type="text" placeholder="Full name" required>
+          <input class="input-field" type="email" placeholder="Email address" required>
+          <input class="input-field" type="tel" placeholder="Phone number (+250...)">
+          <input class="input-field" type="password" placeholder="Password" required>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center">Create Account →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 
+     CART SIDEBAR
+ -->
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h3>Shopping Cart</h3>
+    <span class="cart-count-badge">0</span>
+<div class="close-modal" style="position:relative;top:0;right:0" onclick="hideCart()"><i class="fas fa-times"></i></div>
+
+  </div>
+  <div class="cart-items" id="cart-items">
+    <p style="text-align:center;color:var(--text3);padding:40px 0;font-size:0.9rem">Your cart is empty</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <strong id="cart-total-val">RWF 0</strong>
+    </div>
+onclick="showToast('Redirecting to checkout...','<i class="fas fa-credit-card"></i>')"
+
+    <button class="btn-secondary" style="width:100%;justify-content:center" onclick="hideCart()">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- Overlay for cart -->
+<div id="cart-overlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1499;display:none" onclick="hideCart()"></div>
+
+<!--
+     TOAST
+ -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="js/app.js"></script>
+<script>
+// Hook cart overlay
+const cartSidebar = document.getElementById('cart-sidebar');
+const cartOverlay = document.getElementById('cart-overlay');
+const origShowCart = showCart;
+const origHideCart = hideCart;
+window.showCart = function() { origShowCart(); cartOverlay.style.display='block'; };
+window.hideCart = function() { origHideCart(); cartOverlay.style.display='none'; };
+
+// Dashboard view switcher
+function setDashView(view, el) {
+  document.querySelectorAll('.dash-nav-item').forEach(x => x.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('dash-page-title').textContent =
+    view==='overview'?'Overview':view==='orders'?'Orders':view==='products'?'Products':
+    view==='inventory'?'Inventory':view==='services'?'Services':
+    view==='irembo'?'Irembo':view==='customers'?'Customers':
+    view==='analytics'?'Analytics':'Settings';
+}
+</script>
+</body>
+</html>
